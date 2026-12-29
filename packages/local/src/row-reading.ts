@@ -7,7 +7,7 @@ const MAX_EDITS = 2, EDIT_SHARE = 0.15;
 const ICON_WORD = /^[a-z]{1,3}$/;
 
 export function rowReading(texts: readonly string[]): RowReading {
-  const words = texts.join(" ").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const words = texts.join(" ").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(Boolean);
   return { words, digits: words.join("").replace(/\D/g, "") };
 }
 
